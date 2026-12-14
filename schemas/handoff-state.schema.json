@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Thefuturestudio/whatsapp-human-handoff-spec/schemas/handoff-state.schema.json",
+  "title": "WhatsApp AI-to-Human Handoff Conversation State",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "conversationId",
+    "state",
+    "lang",
+    "botMuted",
+    "lowConfidenceStreak",
+    "lastInboundAt",
+    "updatedAt",
+    "auditLog"
+  ],
+  "properties": {
+    "conversationId": { "type": "string", "minLength": 1 },
+    "state": {
+      "type": "string",
+      "enum": ["BOT_ACTIVE", "ESCALATION_PENDING", "HUMAN_OWNED", "RESOLVED", "COOLDOWN"]
+    },
+    "lang": { "type": "string", "enum": ["en", "es"] },
+    "botMuted": { "type": "boolean" },
+    "assignedHumanId": { "type": ["string", "null"] },
+    "escalationReason": {
+      "type": ["string", "null"],
+      "enum": [
+        null,
+        "EXPLICIT_HUMAN_REQUEST",
+        "REGULATED_DOMAIN_BOUNDARY",
+        "EMERGENCY_OR_URGENT_RISK",
+        "LOW_CONFIDENCE_LOOP",
+        "NEGATIVE_SENTIMENT",
+        "HUMAN_MANUAL_TAKEOVER",
+        "SLA_TIMEOUT"
+      ]
+    },
+    "priority": { "type": "string", "enum": ["normal", "high", "urgent"] },
+    "lowConfidenceStreak": { "type": "integer", "minimum": 0 },
+    "lastInboundAt": { "type": "string", "format": "date-time" },
+    "escalatedAt": { "type": ["string", "null"], "format": "date-time" },
+    "cooldownUntil": { "type": ["string", "null"], "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "processedMessageIds": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "auditLog": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["at", "event", "fromState", "toState"],
+        "properties": {
+          "at": { "type": "string", "format": "date-time" },
+          "event": { "type": "string" },
+          "fromState": { "type": "string" },
+          "toState": { "type": "string" },
+          "reason": { "type": ["string", "null"] },
+          "actor": { "type": "string" }
+        }
+      }
+    }
+  }
+}

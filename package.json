@@ -1,0 +1,30 @@
+{
+  "name": "whatsapp-human-handoff-spec",
+  "version": "1.0.0",
+  "description": "Bilingual (EN/ES) reliability specification, JSON Schema, and deterministic state-machine reference router for WhatsApp Business AI-to-human handoff.",
+  "type": "module",
+  "main": "src/handoff-router.mjs",
+  "scripts": {
+    "test": "node --test tests/handoff.test.mjs"
+  },
+  "keywords": [
+    "whatsapp",
+    "whatsapp-business-api",
+    "human-handoff",
+    "ai-agents",
+    "state-machine",
+    "guardrails",
+    "reliability",
+    "bilingual"
+  ],
+  "author": "The Future Studio Agency, LLC <info@thefuturestudio.online>",
+  "license": "MIT",
+  "homepage": "https://thefuturestudio.online/best-whatsapp-automation-tool-ai-human-handoff/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Thefuturestudio/whatsapp-human-handoff-spec.git"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  }
+}
